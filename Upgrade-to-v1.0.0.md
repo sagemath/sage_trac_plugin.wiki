@@ -8,11 +8,14 @@
 
       $ git checkout v1.0.0
 
-* Take the webserver offline:
+* Put the Trac site in "maintenance" mode be creating the special file `.down`:
 
-      $ sudo service apache2 stop
+      $ sudo touch /srv/trac/sage_trac/htdocs/.down
 
-  It should be fine to leave git access up.
+  It should be fine to leave git access up.  Alternatively, you can write the
+  following contents to `.down`: `Define allowed_ip <IP_ADDRESS>` and provide
+  your external IP address.  This way the site will still be accessible to you
+  while performing maintenance.
 
 * Install the new version of the plugin (without upgrading dependencies for now):
 
@@ -49,6 +52,7 @@
 
       # exit
 
-* Bring the web server back up:
+* Restart the web server, and then take it out of maintenance mode:
 
-      $ sudo service apache2 start
+      $ sudo service apache2 restart
+      $ sudo rm /srv/trac/sage_trac/htdocs/.down
